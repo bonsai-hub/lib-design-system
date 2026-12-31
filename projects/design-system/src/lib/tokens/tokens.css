@@ -1,0 +1,139 @@
+/*
+ * Tokens bonsai. Chaque palette (blue, green, violet) teinte TOUTES les surfaces,
+ * bordures et textes, dans les deux modes (light, dark). Les statuts (succès, attention,
+ * erreur, info) restent fixes par mode.
+ * BhThemeService pose <html data-mode="..." data-palette="...">.
+ */
+
+:root,
+html {
+  --bh-radius-sm: 6px;
+  --bh-radius: 12px;
+  --bh-space-1: 0.25rem;
+  --bh-space-2: 0.5rem;
+  --bh-space-3: 0.75rem;
+  --bh-space-4: 1rem;
+  --bh-space-5: 1.25rem;
+  --bh-space-6: 1.5rem;
+  --bh-space-8: 2rem;
+  --bh-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bh-focus-ring: 2px solid var(--bh-accent-text);
+}
+
+/* ----- Statuts par mode ----- */
+html[data-mode='light'] {
+  color-scheme: light;
+  --bh-series-2: #0d9488;
+  --bh-series-3: #d97706;
+  --bh-series-4: #dc2626;
+  --bh-series-5: #9333ea;
+  --bh-success: #15803d;
+  --bh-warning: #b45309;
+  --bh-danger: #b91c1c;
+  --bh-info: #0369a1;
+  --bh-shadow: 0 1px 2px rgb(15 23 42 / 8%), 0 8px 24px rgb(15 23 42 / 8%);
+}
+html[data-mode='dark'] {
+  color-scheme: dark;
+  --bh-series-2: #2dd4bf;
+  --bh-series-3: #fbbf24;
+  --bh-series-4: #f87171;
+  --bh-series-5: #a78bfa;
+  --bh-success: #34d399;
+  --bh-warning: #fbbf24;
+  --bh-danger: #f87171;
+  --bh-info: #7dd3fc;
+  --bh-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+}
+
+/* ----- Bleu ----- */
+html[data-palette='blue'][data-mode='light'] {
+  --bh-bg: #e7eefb;
+  --bh-surface: #f4f7fd;
+  --bh-surface-raised: #ffffff;
+  --bh-border: #c7d6ee;
+  --bh-text: #0e1b33;
+  --bh-text-muted: #4b5d7c;
+  --bh-accent: #2563eb;
+  --bh-accent-text: #1e4fc4;
+}
+html[data-palette='blue'][data-mode='dark'] {
+  --bh-bg: #0a1224;
+  --bh-surface: #111c35;
+  --bh-surface-raised: #1a2748;
+  --bh-border: #27396a;
+  --bh-text: #e6edfb;
+  --bh-text-muted: #a4b3d3;
+  --bh-accent: #3b82f6;
+  --bh-accent-text: #8ab8ff;
+}
+
+/* ----- Vert ----- */
+html[data-palette='green'][data-mode='light'] {
+  --bh-bg: #e6f4ea;
+  --bh-surface: #f3faf5;
+  --bh-surface-raised: #ffffff;
+  --bh-border: #bfdcc8;
+  --bh-text: #0f2918;
+  --bh-text-muted: #4a6654;
+  --bh-accent: #15803d;
+  --bh-accent-text: #116b32;
+}
+html[data-palette='green'][data-mode='dark'] {
+  --bh-bg: #07150d;
+  --bh-surface: #0e2118;
+  --bh-surface-raised: #15301f;
+  --bh-border: #24513a;
+  --bh-text: #e4f5ea;
+  --bh-text-muted: #9cc4ab;
+  --bh-accent: #22a55a;
+  --bh-accent-text: #6ee7a0;
+}
+
+/* ----- Violet ----- */
+html[data-palette='violet'][data-mode='light'] {
+  --bh-bg: #efeafc;
+  --bh-surface: #f7f4fe;
+  --bh-surface-raised: #ffffff;
+  --bh-border: #d6c9f0;
+  --bh-text: #1d1233;
+  --bh-text-muted: #5e4f7d;
+  --bh-accent: #7c3aed;
+  --bh-accent-text: #6529d4;
+}
+html[data-palette='violet'][data-mode='dark'] {
+  --bh-bg: #0e0a1f;
+  --bh-surface: #171030;
+  --bh-surface-raised: #201845;
+  --bh-border: #3a2c6a;
+  --bh-text: #ede8fb;
+  --bh-text-muted: #b3a6d6;
+  --bh-accent: #8b5cf6;
+  --bh-accent-text: #c4a6ff;
+}
+
+/* ----- Pont vers ng-zorro (variables --ant-*) ----- */
+html {
+  --bh-series-1: var(--bh-accent);
+  --ant-primary-color: var(--bh-accent);
+  --ant-primary-color-hover: color-mix(in srgb, var(--bh-accent) 85%, white);
+  --ant-primary-color-active: color-mix(in srgb, var(--bh-accent) 85%, black);
+  --ant-primary-color-outline: color-mix(in srgb, var(--bh-accent) 20%, transparent);
+  --ant-primary-1: color-mix(in srgb, var(--bh-accent) 8%, var(--bh-surface));
+  --ant-primary-2: color-mix(in srgb, var(--bh-accent) 16%, var(--bh-surface));
+  --ant-primary-3: color-mix(in srgb, var(--bh-accent) 30%, var(--bh-surface));
+  --ant-primary-4: color-mix(in srgb, var(--bh-accent) 50%, var(--bh-surface));
+  --ant-primary-5: color-mix(in srgb, var(--bh-accent) 70%, var(--bh-surface));
+  --ant-primary-6: var(--bh-accent);
+  --ant-primary-7: color-mix(in srgb, var(--bh-accent) 85%, black);
+  --ant-success-color: var(--bh-success);
+  --ant-warning-color: var(--bh-warning);
+  --ant-error-color: var(--bh-danger);
+  --ant-info-color: var(--bh-info);
+}
+
+html {
+  background: var(--bh-bg);
+  color: var(--bh-text);
+  font-family: var(--bh-font-family);
+}
