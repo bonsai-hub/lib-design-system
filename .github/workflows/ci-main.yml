@@ -71,8 +71,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          registry-url: 'https://registry.npmjs.org'
 
+      # Publication par trusted publisher (OIDC) : npm 11.5 ou plus est requis.
+      - run: npm install -g npm@11
       - run: npm ci
       - run: npm run build:lib
 
