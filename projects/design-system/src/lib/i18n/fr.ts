@@ -11,6 +11,7 @@ export const BH_FR = {
       GREEN: 'Vert',
       VIOLET: 'Violet',
     },
+    LAYOUT: { MENU: 'Ouvrir le menu' },
     LANG: { LABEL: 'Langue', FR: 'Français', EN: 'Anglais' },
   },
 };
