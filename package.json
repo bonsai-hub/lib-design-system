@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "start": "ng serve showcase",
-    "build": "ng build design-system && ng build showcase",
+    "build": "ng build design-system && node scripts/copy-styles.mjs && ng build showcase",
     "watch": "ng build design-system --watch --configuration development",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "deps:check": "depcruise projects --config .dependency-cruiser.cjs",
-    "audit": "npm audit --omit=dev --audit-level=high"
+    "audit": "npm audit --omit=dev --audit-level=high",
+    "build:lib": "ng build design-system && node scripts/copy-styles.mjs"
   },
   "packageManager": "npm@11.20.0",
   "dependencies": {
