@@ -1,16 +1,33 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { BH_MODES, BH_PALETTES, BhMode, BhPalette, BhThemeService } from '@bonsai-hub/design-system';
+import {
+  BH_MODES,
+  BH_PALETTES,
+  BhMode,
+  BhPalette,
+  BhThemeService,
+} from '@bonsai-hub/design-system';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 
-interface NavItem { path: string; label: string; }
+interface NavItem {
+  path: string;
+  label: string;
+}
 
 @Component({
   selector: 'bhs-root',
-  imports: [FormsModule, RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe, NzRadioModule, NzSelectModule],
+  imports: [
+    FormsModule,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    TranslatePipe,
+    NzRadioModule,
+    NzSelectModule,
+  ],
   templateUrl: './app.html',
 })
 export class App {

@@ -1,4 +1,9 @@
-import { ENVIRONMENT_INITIALIZER, EnvironmentProviders, inject, makeEnvironmentProviders } from '@angular/core';
+import {
+  ENVIRONMENT_INITIALIZER,
+  EnvironmentProviders,
+  inject,
+  makeEnvironmentProviders,
+} from '@angular/core';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { en_US, fr_FR, NzI18nService } from 'ng-zorro-antd/i18n';
 import { BH_EN } from './en';

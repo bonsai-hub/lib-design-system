@@ -5,19 +5,50 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   selector: 'bh-bar-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg class="bh-bars" [attr.viewBox]="'0 0 ' + width() + ' ' + height()" role="img" [attr.aria-label]="ariaLabel()">
+    <svg
+      class="bh-bars"
+      [attr.viewBox]="'0 0 ' + width() + ' ' + height()"
+      role="img"
+      [attr.aria-label]="ariaLabel()"
+    >
       @for (bar of bars(); track bar.index) {
-        <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.w" [attr.height]="bar.h" rx="6" class="bh-bars__bar" />
-        <text [attr.x]="bar.x + bar.w / 2" [attr.y]="height() - 6" class="bh-bars__label">{{ bar.label }}</text>
+        <rect
+          [attr.x]="bar.x"
+          [attr.y]="bar.y"
+          [attr.width]="bar.w"
+          [attr.height]="bar.h"
+          rx="6"
+          class="bh-bars__bar"
+        />
+        <text [attr.x]="bar.x + bar.w / 2" [attr.y]="height() - 6" class="bh-bars__label">
+          {{ bar.label }}
+        </text>
       }
     </svg>
   `,
   styles: `
-    :host { display: block; }
-    .bh-bars { display: block; width: 100%; max-height: 160px; height: 160px; overflow: visible; }
-    .bh-bars__bar { fill: var(--bh-accent); opacity: .85; }
-    .bh-bars__bar:hover { opacity: 1; }
-    .bh-bars__label { fill: var(--bh-text-muted); font-size: 11px; text-anchor: middle; }
+    :host {
+      display: block;
+    }
+    .bh-bars {
+      display: block;
+      width: 100%;
+      max-height: 160px;
+      height: 160px;
+      overflow: visible;
+    }
+    .bh-bars__bar {
+      fill: var(--bh-accent);
+      opacity: 0.85;
+    }
+    .bh-bars__bar:hover {
+      opacity: 1;
+    }
+    .bh-bars__label {
+      fill: var(--bh-text-muted);
+      font-size: 11px;
+      text-anchor: middle;
+    }
   `,
 })
 export class BhBarChart {

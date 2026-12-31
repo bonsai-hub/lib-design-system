@@ -15,19 +15,45 @@ export interface BhHbarRow {
       @for (r of rows(); track r.label) {
         <div class="bh-hbar__row" role="listitem">
           <span class="bh-hbar__label">{{ r.label }}</span>
-          <div class="bh-hbar__track"><div class="bh-hbar__fill" [style.width.%]="r.percent"></div></div>
+          <div class="bh-hbar__track">
+            <div class="bh-hbar__fill" [style.width.%]="r.percent"></div>
+          </div>
           <span class="bh-hbar__value">{{ r.value }}</span>
         </div>
       }
     </div>
   `,
   styles: `
-    :host { display: block; }
-    .bh-hbar { display: grid; gap: var(--bh-space-3); }
-    .bh-hbar__row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 3rem; align-items: center; gap: var(--bh-space-3); color: var(--bh-text); font-size: .9rem; }
-    .bh-hbar__track { height: 10px; border-radius: 999px; background: var(--bh-surface-raised); overflow: hidden; }
-    .bh-hbar__fill { height: 100%; border-radius: 999px; background: var(--bh-series-1); }
-    .bh-hbar__value { text-align: right; color: var(--bh-text-muted); }
+    :host {
+      display: block;
+    }
+    .bh-hbar {
+      display: grid;
+      gap: var(--bh-space-3);
+    }
+    .bh-hbar__row {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr) 3rem;
+      align-items: center;
+      gap: var(--bh-space-3);
+      color: var(--bh-text);
+      font-size: 0.9rem;
+    }
+    .bh-hbar__track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bh-surface-raised);
+      overflow: hidden;
+    }
+    .bh-hbar__fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--bh-series-1);
+    }
+    .bh-hbar__value {
+      text-align: right;
+      color: var(--bh-text-muted);
+    }
   `,
 })
 export class BhHbarChart {

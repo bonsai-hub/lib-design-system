@@ -17,7 +17,11 @@ const EVENTS = [3, 7, 12, 18, 25].map((d) => new Date(today.getFullYear(), today
     </header>
     <div class="sh__row">
       <nz-card nzTitle="Mois">
-        <bh-calendar [selected]="selected()" [events]="events" (dateSelected)="selected.set($event)" />
+        <bh-calendar
+          [selected]="selected()"
+          [events]="events"
+          (dateSelected)="selected.set($event)"
+        />
       </nz-card>
       <nz-card nzTitle="Jour sélectionné">
         @if (selectedLabel(); as label) {
@@ -32,7 +36,13 @@ const EVENTS = [3, 7, 12, 18, 25].map((d) => new Date(today.getFullYear(), today
 export class CalendrierPage {
   protected readonly events = EVENTS;
   protected readonly selected = signal<Date | null>(new Date());
-  protected readonly selectedLabel = computed(() =>
-    this.selected()?.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) ?? null,
+  protected readonly selectedLabel = computed(
+    () =>
+      this.selected()?.toLocaleDateString('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }) ?? null,
   );
 }

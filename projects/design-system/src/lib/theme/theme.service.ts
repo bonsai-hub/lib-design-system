@@ -50,7 +50,11 @@ export class BhThemeService {
 
   private apply(): void {
     const resolved: 'light' | 'dark' =
-      this.mode() === 'system' ? (this.systemDark?.matches ? 'dark' : 'light') : (this.mode() as 'light' | 'dark');
+      this.mode() === 'system'
+        ? this.systemDark?.matches
+          ? 'dark'
+          : 'light'
+        : (this.mode() as 'light' | 'dark');
     const html = this.doc.documentElement;
     html.dataset['mode'] = resolved;
     html.dataset['palette'] = this.palette();

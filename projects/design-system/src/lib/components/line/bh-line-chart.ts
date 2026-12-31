@@ -6,7 +6,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="bh-line">
-      <svg class="bh-line__svg" viewBox="0 0 640 160" preserveAspectRatio="none" role="img" [attr.aria-label]="ariaLabel()">
+      <svg
+        class="bh-line__svg"
+        viewBox="0 0 640 160"
+        preserveAspectRatio="none"
+        role="img"
+        [attr.aria-label]="ariaLabel()"
+      >
         <path class="bh-line__area" [attr.d]="area()" />
         <path class="bh-line__stroke" [attr.d]="line()" />
       </svg>
@@ -18,11 +24,33 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
     </div>
   `,
   styles: `
-    :host { display: block; }
-    .bh-line__svg { display: block; width: 100%; height: 160px; }
-    .bh-line__area { fill: var(--bh-series-1); opacity: .18; }
-    .bh-line__stroke { fill: none; stroke: var(--bh-series-1); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-    .bh-line__labels { display: flex; justify-content: space-between; margin-top: var(--bh-space-2); font-size: 11px; color: var(--bh-text-muted); }
+    :host {
+      display: block;
+    }
+    .bh-line__svg {
+      display: block;
+      width: 100%;
+      height: 160px;
+    }
+    .bh-line__area {
+      fill: var(--bh-series-1);
+      opacity: 0.18;
+    }
+    .bh-line__stroke {
+      fill: none;
+      stroke: var(--bh-series-1);
+      stroke-width: 3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .bh-line__labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--bh-space-2);
+      font-size: 11px;
+      color: var(--bh-text-muted);
+    }
   `,
 })
 export class BhLineChart {
