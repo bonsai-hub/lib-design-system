@@ -1,0 +1,180 @@
+/*
+ * Surcharges des composants ng-zorro avec les tokens bonsai (--bh-*).
+ * Chargé après ng-zorro-antd.variable.css et tokens.css. Les fronts ne redéfinissent pas ces règles.
+ */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bh-bg);
+  color: var(--bh-text);
+  font-family: var(--bh-font-family);
+}
+
+/* Cartes */
+.ant-card {
+  background: var(--bh-surface);
+  color: var(--bh-text);
+  border: 1px solid var(--bh-border);
+  border-radius: var(--bh-radius);
+  box-shadow: var(--bh-shadow);
+}
+.ant-card-head {
+  min-height: 3.25rem;
+  padding: 0 var(--bh-space-5);
+  border-bottom: 1px solid var(--bh-border);
+  color: var(--bh-text);
+}
+.ant-card-body { padding: var(--bh-space-5); color: var(--bh-text); }
+
+/* Tableaux */
+.ant-table-wrapper .ant-table { background: transparent; color: var(--bh-text); }
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background: var(--bh-surface-raised);
+  color: var(--bh-text-muted);
+  border-bottom: 1px solid var(--bh-border);
+  padding: var(--bh-space-3) var(--bh-space-4);
+  font-weight: 600;
+}
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--bh-border);
+  color: var(--bh-text);
+  padding: var(--bh-space-3) var(--bh-space-4);
+}
+.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: color-mix(in srgb, var(--bh-accent) 8%, transparent);
+}
+.ant-table-wrapper .ant-table-container { border-color: var(--bh-border); }
+
+/* Champs */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-input-number {
+  background: var(--bh-surface-raised) !important;
+  color: var(--bh-text) !important;
+  border-color: var(--bh-border) !important;
+  border-radius: var(--bh-radius-sm) !important;
+}
+.ant-input::placeholder { color: var(--bh-text-muted); }
+.ant-select-selection-placeholder,
+.ant-select-selection-item { color: var(--bh-text); }
+.ant-select-dropdown {
+  background: var(--bh-surface-raised);
+  color: var(--bh-text);
+  border: 1px solid var(--bh-border);
+  border-radius: var(--bh-radius-sm);
+}
+
+/* Boutons */
+.ant-btn {
+  border-radius: var(--bh-radius-sm);
+  padding: 0 var(--bh-space-4);
+  height: 2.25rem;
+  color: var(--bh-text);
+  border-color: var(--bh-border);
+  background: var(--bh-surface-raised);
+}
+.ant-btn-primary {
+  background: var(--bh-accent);
+  border-color: var(--bh-accent);
+  color: #ffffff;
+}
+.ant-btn-primary:hover { filter: brightness(1.08); }
+.ant-btn-text { background: transparent; border-color: transparent; }
+
+/* Étiquettes */
+.ant-tag {
+  padding: 2px var(--bh-space-3);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-weight: 600;
+}
+
+/* Boutons radio (segmentés) */
+.ant-radio-button-wrapper {
+  background: var(--bh-surface-raised);
+  color: var(--bh-text-muted);
+  border-color: var(--bh-border);
+}
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  background: var(--bh-accent);
+  color: #ffffff;
+  border-color: var(--bh-accent);
+}
+
+/* Notifications (toast) */
+.ant-message-notice-content {
+  background: var(--bh-surface-raised);
+  color: var(--bh-text);
+  border: 1px solid var(--bh-border);
+  border-radius: var(--bh-radius);
+  box-shadow: var(--bh-shadow);
+}
+
+/* Titres et texte courant : ng-zorro impose une couleur sombre à ces éléments */
+h1, h2, h3, h4, h5, h6 { color: var(--bh-text); }
+p, label, li { color: inherit; }
+
+/* Libellés des choix (radio, interrupteur) : texte du thème, pas le noir de ng-zorro */
+.ant-radio-wrapper,
+.ant-radio-button-wrapper,
+.ant-switch-inner,
+.ant-select,
+.ant-empty-description { color: var(--bh-text); }
+
+/* Listes déroulantes (sélecteur de palette, sélecteurs de formulaire) */
+.ant-select-dropdown { background: var(--bh-surface-raised); border: 1px solid var(--bh-border); border-radius: var(--bh-radius-sm); box-shadow: var(--bh-shadow); }
+.ant-select-item { color: var(--bh-text); height: 32px; min-height: 32px; padding: 0 var(--bh-space-3); display: flex; align-items: center; border-radius: var(--bh-radius-sm); }
+.ant-select-item-option-content { line-height: 32px; }
+.ant-select-dropdown .ant-select-item-option { margin: 0; }
+.ant-select-item-option-content { color: var(--bh-text); }
+.ant-select-item-option-active:not(.ant-select-item-option-disabled) { background: color-mix(in srgb, var(--bh-accent) 14%, transparent); }
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) { background: color-mix(in srgb, var(--bh-accent) 26%, transparent); color: var(--bh-text); font-weight: 600; }
+.ant-select-item-option-disabled { color: var(--bh-text-muted); }
+
+/* Barres de défilement invisibles, mais le défilement reste possible (molette, tactile, clavier) */
+*,
+*::before,
+*::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Boutons radio : rond, bordure et point aux couleurs du thème (et non le blanc de ng-zorro) */
+.ant-radio-inner {
+  background: var(--bh-surface-raised);
+  border-color: var(--bh-text-muted);
+}
+.ant-radio-wrapper:hover .ant-radio-inner,
+.ant-radio:hover .ant-radio-inner,
+.ant-radio-checked .ant-radio-inner {
+  border-color: var(--bh-accent);
+}
+.ant-radio-inner::after { background-color: var(--bh-accent); }
+.ant-radio-checked::after { border-color: var(--bh-accent); }
+
+/* Cases à cocher : texte du thème, case arrondie aux couleurs de la palette */
+.ant-checkbox-wrapper,
+.ant-checkbox + span { color: var(--bh-text); }
+.ant-checkbox-inner {
+  background: var(--bh-surface-raised);
+  border: 1.5px solid var(--bh-text-muted);
+  border-radius: 6px;
+}
+.ant-checkbox:hover .ant-checkbox-inner,
+.ant-checkbox-wrapper:hover .ant-checkbox-inner,
+.ant-checkbox-input:focus-visible + .ant-checkbox-inner {
+  border-color: var(--bh-accent);
+}
+.ant-checkbox-checked .ant-checkbox-inner {
+  background: var(--bh-accent);
+  border-color: var(--bh-accent);
+}
+.ant-checkbox-checked::after { border-color: transparent; }
+.ant-checkbox-inner::after { border-color: #ffffff; }

@@ -1,0 +1,44 @@
+/* Mise en page de la showcase. Tokens et surcharges ng-zorro sont chargés par angular.json. */
+.sh { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; background: var(--bh-bg); color: var(--bh-text); }
+.sh__sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: var(--bh-space-6); padding: var(--bh-space-6) var(--bh-space-4); border-right: 1px solid var(--bh-border); background: var(--bh-surface); }
+.sh__brand { display: flex; align-items: center; gap: var(--bh-space-2); font-weight: 700; font-size: 1.1rem; color: var(--bh-text); text-decoration: none; }
+.sh__logo { font-size: 1.4rem; }
+.sh__nav { display: grid; gap: var(--bh-space-1); }
+.sh__link { padding: var(--bh-space-2) var(--bh-space-3); border-radius: var(--bh-radius-sm); color: var(--bh-text-muted); font-weight: 500; text-decoration: none; }
+.sh__link:hover { background: color-mix(in srgb, var(--bh-accent) 10%, transparent); color: var(--bh-text); }
+.sh__link:focus-visible { outline: var(--bh-focus-ring); }
+.sh__link--active { background: color-mix(in srgb, var(--bh-accent) 16%, transparent); color: var(--bh-accent-text); }
+.sh__body { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.sh__topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--bh-space-3); padding: var(--bh-space-3) var(--bh-space-8); border-bottom: 1px solid var(--bh-border); background: var(--bh-surface); }
+.sh__crumb { color: var(--bh-text-muted); font-size: .9rem; }
+.sh__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bh-space-3); }
+.sh__main { padding: var(--bh-space-8); display: grid; gap: var(--bh-space-8); align-content: start; min-width: 0; }
+.sh__footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--bh-space-2); padding: var(--bh-space-4) var(--bh-space-8); border-top: 1px solid var(--bh-border); color: var(--bh-text-muted); font-size: .85rem; background: var(--bh-surface); }
+.sh__header { display: flex; align-items: center; justify-content: space-between; gap: var(--bh-space-4); flex-wrap: wrap; }
+.sh__title { margin: 0; font-size: 1.6rem; font-weight: 700; }
+.sh__sub { margin: var(--bh-space-1) 0 0; color: var(--bh-text-muted); }
+.sh__kpis { display: grid; gap: var(--bh-space-5); grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.sh__row { display: grid; gap: var(--bh-space-5); grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.sh__split { display: grid; gap: var(--bh-space-3); }
+.sh__split-row { display: grid; grid-template-columns: 6rem 1fr 3.5rem; align-items: center; gap: var(--bh-space-2); font-size: .9rem; }
+.sh__bar { height: 8px; border-radius: 999px; background: var(--bh-surface-raised); overflow: hidden; }
+.sh__bar-fill { height: 100%; border-radius: 999px; background: var(--bh-accent); }
+.sh__muted { color: var(--bh-text-muted); text-align: right; }
+.sh__form { display: grid; gap: var(--bh-space-5); }
+.sh__field { display: grid; gap: var(--bh-space-1); color: var(--bh-text-muted); font-size: .9rem; }
+.sh__full { width: 100%; }
+.sh__actions { display: flex; flex-wrap: wrap; gap: var(--bh-space-3); justify-content: flex-end; }
+.sh__start { justify-content: flex-start; align-items: center; }
+@media (max-width: 900px) {
+  .sh { grid-template-columns: 1fr; }
+  .sh__sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--bh-border); }
+  .sh__row { grid-template-columns: 1fr; }
+  .sh__main, .sh__topbar, .sh__footer { padding-left: var(--bh-space-4); padding-right: var(--bh-space-4); }
+}
+
+/* La page routée (dernier enfant de .sh__main) a son propre espacement entre blocs. */
+.sh__main > :last-child { display: grid; gap: var(--bh-space-8); align-content: start; min-width: 0; }
+
+/* Deux graphiques par ligne sur la page Graphiques (une colonne sur petit écran) */
+.sh__pair { display: grid; gap: var(--bh-space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 1100px) { .sh__pair { grid-template-columns: 1fr; } }
