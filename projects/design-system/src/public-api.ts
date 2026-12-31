@@ -21,3 +21,4 @@ export * from './lib/components/pie/bh-pie-chart';
 export * from './lib/components/line/bh-line-chart';
 export * from './lib/components/hbar/bh-hbar-chart';
 export * from './lib/components/calendar/bh-calendar';
+export { BhLayout } from './lib/layout/bh-layout';

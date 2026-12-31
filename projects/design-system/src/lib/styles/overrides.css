@@ -55,14 +55,14 @@ body {
 }
 
 /* Champs */
-.ant-input,
-.ant-input-affix-wrapper,
-.ant-select-selector,
-.ant-input-number {
-  background: var(--bh-surface-raised) !important;
-  color: var(--bh-text) !important;
-  border-color: var(--bh-border) !important;
-  border-radius: var(--bh-radius-sm) !important;
+html[data-mode] .ant-input,
+html[data-mode] .ant-input-affix-wrapper,
+html[data-mode] .ant-select .ant-select-selector,
+html[data-mode] .ant-input-number {
+  background: var(--bh-surface-raised);
+  color: var(--bh-text);
+  border-color: var(--bh-border);
+  border-radius: var(--bh-radius-sm);
 }
 .ant-input::placeholder {
   color: var(--bh-text-muted);
