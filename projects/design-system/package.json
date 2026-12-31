@@ -17,5 +17,9 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/public-api.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }
