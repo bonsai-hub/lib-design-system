@@ -1,6 +1,6 @@
 {
   "name": "@bonsai-hub/design-system",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design system de l'écosystème bonsai : composants, thèmes clair et sombre, palettes, traductions.",
   "license": "MIT",
   "repository": {
