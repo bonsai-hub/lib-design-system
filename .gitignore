@@ -1,0 +1,15 @@
+# Dépendances et sorties de build
+node_modules/
+dist/
+.angular/
+
+# Environnement local
+.env
+.env.*
+!.env.template
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
