@@ -1,0 +1,81 @@
+name: ci-main
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ci-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Déclenché par le merge de la release (merge commit « release: x.y.z » ou « Merge ... release/x.y.z »).
+    if: contains(github.event.head_commit.message, 'release/') || startsWith(github.event.head_commit.message, 'release')
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Créer le tag et la release
+        id: tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          VERSION="$(node -p "require('./projects/design-system/package.json').version")"
+          TAG="v$VERSION"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          if git rev-parse -q --verify "refs/tags/$TAG" > /dev/null; then
+            echo "Le tag $TAG existe déjà, rien à faire."
+            exit 0
+          fi
+
+          ESC="${VERSION//./\\.}"
+          : > notes.md
+          START="$(grep -nE "^## \[?v?${ESC}\]?( |$)" CHANGELOG.md | head -n 1 | cut -d: -f1 || true)"
+          if [ -n "$START" ]; then
+            tail -n +"$((START + 1))" CHANGELOG.md | awk '/^## /{exit} {print}' > notes.md
+          fi
+
+          if [ -s notes.md ]; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi
+
+  # Publication npm : désactivée tant que la variable NPM_PUBLISH n'est pas à « true ».
+  # Pré-requis : le premier paquet est publié à la main, puis le « trusted publisher » est configuré sur npmjs.com.
+  publish:
+    needs: release
+    if: vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm ci
+      - run: npm run build:lib
+
+      - name: Publier sur npm
+        working-directory: dist/design-system
+        run: npm publish --provenance --access public
