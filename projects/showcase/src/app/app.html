@@ -1,18 +1,19 @@
 <div class="sh">
-  <aside class="sh__sidebar">
+  <aside class="sh__sidebar" [class.sh__sidebar--open]="menuOpen()" id="sh-menu">
     <a class="sh__brand" routerLink="/">
       <span class="sh__logo" aria-hidden="true">🌳</span>
       <span class="sh__brand-name">bonsai</span>
     </a>
     <nav class="sh__nav" aria-label="Composants">
       @for (item of nav; track item.path) {
-        <a class="sh__link" [routerLink]="item.path" routerLinkActive="sh__link--active" [routerLinkActiveOptions]="{ exact: item.path === '' }">{{ item.label }}</a>
+        <a class="sh__link" [routerLink]="item.path" routerLinkActive="sh__link--active" [routerLinkActiveOptions]="{ exact: item.path === '' }" (click)="closeMenu()">{{ item.label }}</a>
       }
     </nav>
   </aside>
 
   <div class="sh__body">
     <header class="sh__topbar">
+      <button type="button" class="sh__menu-btn" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-controls="sh-menu" aria-label="Ouvrir le menu">☰</button>
       <span class="sh__crumb">Design system bonsai</span>
       <div class="sh__controls">
         <nz-radio-group [ngModel]="theme.mode()" (ngModelChange)="setMode($event)" nzButtonStyle="solid" aria-label="Mode">

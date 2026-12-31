@@ -29,9 +29,15 @@
 .sh__full { width: 100%; }
 .sh__actions { display: flex; flex-wrap: wrap; gap: var(--bh-space-3); justify-content: flex-end; }
 .sh__start { justify-content: flex-start; align-items: center; }
+/* Menu replié sur petit écran : bouton ☰ dans la barre du haut, tiroir à gauche */
+.sh__menu-btn { display: none; width: 2.5rem; height: 2.5rem; border-radius: var(--bh-radius-sm); border: 1px solid var(--bh-border); background: var(--bh-surface-raised); color: var(--bh-text); font-size: 1.2rem; cursor: pointer; }
+.sh__menu-btn:focus-visible { outline: var(--bh-focus-ring); }
 @media (max-width: 900px) {
   .sh { grid-template-columns: 1fr; }
-  .sh__sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--bh-border); }
+  .sh__menu-btn { display: inline-grid; place-items: center; }
+  .sh__sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: min(17rem, 85vw); z-index: 20; transform: translateX(-105%); transition: transform .2s ease; box-shadow: var(--bh-shadow); }
+  .sh__sidebar--open { transform: none; }
+  .sh__topbar { gap: var(--bh-space-2); }
   .sh__row { grid-template-columns: 1fr; }
   .sh__main, .sh__topbar, .sh__footer { padding-left: var(--bh-space-4); padding-right: var(--bh-space-4); }
 }
