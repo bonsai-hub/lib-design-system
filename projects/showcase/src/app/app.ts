@@ -6,6 +6,7 @@ import {
   BH_PALETTES,
   BhMode,
   BhPalette,
+  BhLayout,
   BhThemeService,
 } from '@bonsai-hub/design-system';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -21,6 +22,7 @@ interface NavItem {
   selector: 'bhs-root',
   imports: [
     FormsModule,
+    BhLayout,
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
@@ -37,7 +39,6 @@ export class App {
   protected readonly modes = BH_MODES;
   protected readonly palettes = BH_PALETTES;
   protected readonly lang = signal<'fr' | 'en'>('fr');
-  protected readonly menuOpen = signal(false);
   protected readonly year = new Date().getFullYear();
 
   protected readonly nav: NavItem[] = [
@@ -51,14 +52,6 @@ export class App {
     { path: 'retours', label: 'Notifications et états' },
     { path: 'calendrier', label: 'Calendrier' },
   ];
-
-  protected toggleMenu(): void {
-    this.menuOpen.update((open) => !open);
-  }
-
-  protected closeMenu(): void {
-    this.menuOpen.set(false);
-  }
 
   protected setMode(mode: BhMode): void {
     this.theme.setMode(mode);

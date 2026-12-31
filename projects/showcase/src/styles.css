@@ -1,23 +1,4 @@
-/* Mise en page de la showcase. Tokens et surcharges ng-zorro sont chargés par angular.json. */
-.sh {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  min-height: 100vh;
-  background: var(--bh-bg);
-  color: var(--bh-text);
-}
-.sh__sidebar {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--bh-space-6);
-  padding: var(--bh-space-6) var(--bh-space-4);
-  border-right: 1px solid var(--bh-border);
-  background: var(--bh-surface);
-}
+/* Styles de la showcase : pages, liens et commandes. La coquille est dans bh-layout (lib). */
 .sh__brand {
   display: flex;
   align-items: center;
@@ -30,11 +11,8 @@
 .sh__logo {
   font-size: 1.4rem;
 }
-.sh__nav {
-  display: grid;
-  gap: var(--bh-space-1);
-}
 .sh__link {
+  display: block;
   padding: var(--bh-space-2) var(--bh-space-3);
   border-radius: var(--bh-radius-sm);
   color: var(--bh-text-muted);
@@ -52,24 +30,6 @@
   background: color-mix(in srgb, var(--bh-accent) 16%, transparent);
   color: var(--bh-accent-text);
 }
-.sh__body {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-width: 0;
-}
-.sh__topbar {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--bh-space-3);
-  padding: var(--bh-space-3) var(--bh-space-8);
-  border-bottom: 1px solid var(--bh-border);
-  background: var(--bh-surface);
-}
 .sh__crumb {
   color: var(--bh-text-muted);
   font-size: 0.9rem;
@@ -79,24 +39,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--bh-space-3);
-}
-.sh__main {
-  padding: var(--bh-space-8);
-  display: grid;
-  gap: var(--bh-space-8);
-  align-content: start;
-  min-width: 0;
-}
-.sh__footer {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--bh-space-2);
-  padding: var(--bh-space-4) var(--bh-space-8);
-  border-top: 1px solid var(--bh-border);
-  color: var(--bh-text-muted);
-  font-size: 0.85rem;
-  background: var(--bh-surface);
 }
 .sh__header {
   display: flex;
@@ -173,59 +115,9 @@
   justify-content: flex-start;
   align-items: center;
 }
-/* Menu replié sur petit écran : bouton ☰ dans la barre du haut, tiroir à gauche */
-.sh__menu-btn {
-  display: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--bh-radius-sm);
-  border: 1px solid var(--bh-border);
-  background: var(--bh-surface-raised);
-  color: var(--bh-text);
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-.sh__menu-btn:focus-visible {
-  outline: var(--bh-focus-ring);
-}
-@media (max-width: 900px) {
-  .sh {
-    grid-template-columns: 1fr;
-  }
-  .sh__menu-btn {
-    display: inline-grid;
-    place-items: center;
-  }
-  .sh__sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: min(17rem, 85vw);
-    z-index: 20;
-    transform: translateX(-105%);
-    transition: transform 0.2s ease;
-    box-shadow: var(--bh-shadow);
-  }
-  .sh__sidebar--open {
-    transform: none;
-  }
-  .sh__topbar {
-    gap: var(--bh-space-2);
-  }
-  .sh__row {
-    grid-template-columns: 1fr;
-  }
-  .sh__main,
-  .sh__topbar,
-  .sh__footer {
-    padding-left: var(--bh-space-4);
-    padding-right: var(--bh-space-4);
-  }
-}
 
-/* La page routée (dernier enfant de .sh__main) a son propre espacement entre blocs. */
-.sh__main > :last-child {
+/* La page routée (dernier enfant du contenu) a son propre espacement entre blocs. */
+.bh-layout__main > :last-child {
   display: grid;
   gap: var(--bh-space-8);
   align-content: start;
@@ -241,6 +133,11 @@
 }
 @media (max-width: 1100px) {
   .sh__pair {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .sh__row {
     grid-template-columns: 1fr;
   }
 }
