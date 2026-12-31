@@ -5,6 +5,16 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), la vers
 
 ## [Non publié]
 
+## [0.2.0]
+
+### Ajouté
+- Composant `bh-layout` : coquille d'application (menu latéral, tiroir mobile ☰, barre du haut, pied) avec emplacements projetés.
+- Tests : `bh-layout`, `bh-kpi-card` (en plus du thème et du calendrier).
+
+### Modifié
+- Surcharges ng-zorro sans `!important` : sélecteurs `html[data-mode]`, vérifiés en clair et en sombre.
+- Peer dependency `@angular/router`.
+
 ## [0.1.0]
 
 Première version : squelette de la bibliothèque.
