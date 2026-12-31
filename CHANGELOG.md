@@ -5,6 +5,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), la vers
 
 ## [Non publié]
 
+## [0.2.1]
+
+### Corrigé
+
+- Publication npm automatique : npm 11 et authentification OIDC (trusted publisher). La version 0.2.0 est taguée mais n'a pas été publiée sur npm.
+
 ## [0.2.0]
 
 ### Ajouté
