@@ -33,14 +33,14 @@ Dans la feuille de style globale, importer les tokens et les surcharges :
 
 ## Développement
 
-| Commande | Rôle |
-| --- | --- |
-| `npm start` | Lance la showcase sur http://localhost:4200 |
-| `npm run build:lib` | Construit le paquet dans `dist/design-system` |
-| `npm test` | Tests unitaires (vitest) |
-| `npm run lint` | Lint (eslint) |
-| `npm run format:check` | Vérifie le formatage (prettier) |
-| `npm run deps:check` | Vérifie les dépendances (dependency-cruiser) |
+| Commande               | Rôle                                          |
+| ---------------------- | --------------------------------------------- |
+| `npm start`            | Lance la showcase sur http://localhost:4200   |
+| `npm run build:lib`    | Construit le paquet dans `dist/design-system` |
+| `npm test`             | Tests unitaires (vitest)                      |
+| `npm run lint`         | Lint (eslint)                                 |
+| `npm run format:check` | Vérifie le formatage (prettier)               |
+| `npm run deps:check`   | Vérifie les dépendances (dependency-cruiser)  |
 
 Node 22 (voir `.nvmrc`).
 

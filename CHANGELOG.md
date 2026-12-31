@@ -10,6 +10,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), la vers
 Première version : squelette de la bibliothèque.
 
 ### Ajouté
+
 - Thème clair, sombre et système, avec trois palettes (bleu, vert, violet) : `BhThemeService`, `provideBonsaiTheme()`.
 - Traductions français (par défaut) et anglais : `provideBonsaiI18n()`.
 - Composants : `bh-empty-state`, `bh-kpi-card`, `bh-bar-chart`, `bh-line-chart`, `bh-pie-chart`, `bh-hbar-chart`, `bh-calendar`.
